@@ -2,6 +2,26 @@ import { ArrowDown, CreditCard, MapPin, MessageCircle, Star } from "lucide-react
 import { DoorAnimation } from "@/components/landing/door-animation"
 import { siteData } from "@/src/data/site-data"
 
+function CatalogIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </svg>
+  )
+}
+
 export default function LandingPage() {
   const [instaPay1, instaPay2] = siteData.instaPay
 
@@ -24,8 +44,14 @@ export default function LandingPage() {
           </p>
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
             <a
-              href="#actions"
+              href="/shop.html"
               className="inline-flex items-center gap-2 rounded-xl bg-[#f58220] px-7 py-3.5 text-base font-semibold text-[#08111d] shadow-[0_10px_30px_rgba(245,130,32,0.35)] transition hover:translate-y-[-1px] hover:bg-[#ff973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f58220] focus-visible:ring-offset-2 focus-visible:ring-offset-[#03070d]"
+            >
+              تصفح كتالوج المنتجات <CatalogIcon className="size-5" />
+            </a>
+            <a
+              href="#actions"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             >
               استكشف الإجراءات <ArrowDown className="size-5" />
             </a>
@@ -47,6 +73,24 @@ export default function LandingPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#f58220]/25 to-white/[0.03] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop-blur lg:col-span-2 md:p-7">
+              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-2xl">
+                  <p className="text-sm font-semibold text-amber-200/90">المنتجات</p>
+                  <h3 className="mt-2 text-2xl font-bold">كتالوج المنتجات</h3>
+                  <p className="mt-3 text-white/75">
+                    مقابض أبواب طويلة، أوكر أبواب، مقابض دائرية، وإكسسوارات حمام — بكل الخامات والمقاسات. اختر المنتج، حدد الخامة والمقاس، واطلبه على واتساب.
+                  </p>
+                </div>
+                <a
+                  href="/shop.html"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f58220] px-7 py-3.5 text-base font-bold text-[#08111d] shadow-[0_12px_30px_rgba(245,130,32,0.25)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f58220]"
+                >
+                  تصفح المنتجات <CatalogIcon className="size-5" />
+                </a>
+              </div>
+            </article>
+
             <article className="group rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop-blur transition hover:border-white/20 hover:bg-white/[0.06] md:p-7">
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div>
